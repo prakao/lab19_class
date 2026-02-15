@@ -30,15 +30,15 @@ void Unit::create(string t){
 		type = "Hero";
 		cout << "Please input your name: ";
 		getline(cin,name);
-		hpmax = rand()%20+90;
-		atk = rand()%5+14;
-		def = rand()%3+9;
+		hpmax = rand()%20+90;//สุ่ม90-109
+		atk = rand()%5+14;// rand 14-19
+		def = rand()%3+9;// rand 9-12
 	}else if(t == "Monster"){
 		type = "Monster";
 		name = "Kraken";
-		hpmax = rand()%20+200;
-		atk = rand()%5+25;
-		def = rand()%3+5;
+		hpmax = rand()%20+200; // rand 200-220
+		atk = rand()%5+25; // rand 25-30
+		def = rand()%3+5; // rand 5-8
 	}
 	hp = hpmax;
 	guard_on = false;
@@ -63,7 +63,52 @@ void Unit::newTurn(){
 	guard_on = false;
 }
 
+bool Unit::isDead(){
+	if(hp<=0){
+		return true;
+	}else{
+		return false;
+	}
+}
 
+void Unit::guard(){
+	guard_on =true;
+}
+
+int Unit::beAttacked(int oppatk){
+	
+	int dmg;
+	if(guard_on==true){
+		dmg=(oppatk-def)/3;
+	}else{
+		dmg=oppatk-def;
+	}
+
+	hp=hp-dmg;
+	return dmg;
+}
+
+int Unit::attack(Unit &target){
+	return target.beAttacked(atk);
+}
+
+int Unit::heal(){
+	
+	int x=rand()%21+10;
+	int gap = hpmax-hp;
+	int add;
+	if(x>=gap){
+		add=gap;
+	}else{
+		add=x;
+	}
+	if(add<0){
+		add=0;
+	}
+
+	hp=hp+add;
+	return add;
+}
 
 /////////////////////////////////////////////////////////////////////////////////////
 //Write function members isDead(), guard(), heal(), beAttacked(), and attack() here//

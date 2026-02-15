@@ -1,4 +1,4 @@
-// Please include header (lab21.h) here.
+#include "lab19.h"// Please include header (lab21.h) here.
 
 int main(){
 	srand(time(0));
@@ -20,7 +20,7 @@ int main(){
 		player_action = toupper(player_action);
 		if(player_action == 'E') break; 
 		
-		int temp = rand()%3;
+		int temp = rand()%3;//rand 0-2
 		if(temp <= 1) monster_action = 'A';
 		else if(temp == 2) monster_action = 'G';
 		
